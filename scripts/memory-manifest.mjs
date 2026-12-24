@@ -5,14 +5,16 @@ export async function memoryManifest(publicDir) {
   const manifest = {};
   for (const album of ['memories', 'memories/night-village']) {
     const slots = {};
-    const files = await readdir(join(publicDir, album));
-    for (const file of files.sort()) {
-      const match = /^memory-(\d{2})\.(jpg|jpeg|png|webp)$/i.exec(file);
-      if (!match || +match[1] < 1 || +match[1] > 12) continue;
-      const slot = String(+match[1]);
-      if (slots[slot]) throw new Error(`Two photos use slot ${slot} in ${album}: ${slots[slot]} and ${file}. Keep one.`);
-      slots[slot] = file;
-    }
+    try {
+      const files = await readdir(join(publicDir, album));
+      for (const file of files.sort()) {
+        const match = /^memory-(\d{2})\.(jpg|jpeg|png|webp)$/i.exec(file);
+        if (!match || +match[1] < 1 || +match[1] > 12) continue;
+        const slot = String(+match[1]);
+        if (slots[slot]) throw new Error(`Two photos use slot ${slot} in ${album}: ${slots[slot]} and ${file}. Keep one.`);
+        slots[slot] = file;
+      }
+    } catch {}
     manifest[album] = slots;
   }
   return manifest;
