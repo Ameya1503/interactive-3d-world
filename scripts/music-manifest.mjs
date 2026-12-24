@@ -3,7 +3,14 @@ import { join } from 'node:path';
 
 export async function musicManifest(publicDir) {
   const folder = join(publicDir, 'music');
-  const files = (await readdir(folder, { withFileTypes: true }))
+  let entries = [];
+  try {
+    entries = await readdir(folder, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  const files = entries
     .filter(entry => entry.isFile() && /\.(mp3|m4a|ogg|wav|aac|flac|webm)$/i.test(entry.name))
     .map(entry => entry.name).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   let overrides = [];
