@@ -1,0 +1,131 @@
+/* Moonlit village: periwinkle, porcelain, dusty rose and lantern gold. */
+:root { background: #0b152b; color: #525c7d; }
+.topbar-actions { display: flex; align-items: center; gap: 9px; }
+.camera-reset { width: auto; padding: 0 13px; border-radius: 22px; font-size: 11px; }
+#world { touch-action: none; }
+.modal-card,.music-panel,.letter-paper { overscroll-behavior: contain; }
+.brand { color: #fff4df !important; text-shadow: 0 2px 14px #23395955; }
+.brand-star { color: #f7dca5; }
+.topbar nav, .icon-button { background: #f3f0ffdb !important; border-color: #ffffff7a; box-shadow: 0 8px 28px #243c6626; }
+.nav-button { color: #74738f; }
+.nav-button.active { color: #555f87; background: #fff9ed; }
+.hero-panel { width: min(425px,82vw); left: 6vw; padding: 30px; background: linear-gradient(145deg,#fff9eff5,#e9e8f3e8); border-color: #fff5eac9; box-shadow: 0 24px 65px #25355f38; }
+.hero-panel h1 { color: #4f5c80 !important; font-size: clamp(40px,4.5vw,62px); line-height: 1.03; }
+.hero-panel h1 em { color: #ae7797 !important; }
+.hero-copy { color: #69728d !important; font-size: 14px; }
+.eyebrow, .text-button { color: #987899 !important; }
+.primary-button { background: #697ca6 !important; box-shadow: 0 8px 22px #59678b33; }
+.primary-button:hover { background: #586c97 !important; }
+.hero-actions { flex-wrap: wrap; gap: 14px; }
+.hint { color: #8287a0 !important; }
+.progress-card { background: #f8f3e8df !important; color: #66708c !important; }
+.progress-track { background: #dfe2ef; }
+.progress-track span { background: #ac94bb; }
+.progress-head strong { color: #a07999; }
+.world-label { color: #69718d; background: #fff7e9; box-shadow: 0 5px 20px #31436a35; }
+.music-panel { background: #faf5eeed; border-color: #ffffff9c; }
+.music-kicker { color: #a17e9e; }
+.track-button { color: #64708f; border-color: #e0d9e6; }
+.track-button:hover, .track-button.is-playing { background: #eceafa; border-color: #b5a7cc; color: #66668d; }
+.music-stop { background: #f1e9ec; color: #866e85; border-color: #e0d4df; }
+.modal-backdrop { background: #26385b77; }
+.modal-card { background: #fff9ef; }
+.modal-card h2 { color: #626c8d; }
+.modal-card p { color: #72758b; }
+.world-status { position: fixed; z-index: 4; bottom: 22px; left: 50%; transform: translateX(-50%); max-width: 85vw; padding: 10px 18px; background: #f9f3e9e8; color: #66718f; border-radius: 20px; font-size: 12px; box-shadow: 0 6px 30px #23385b33; }
+.world-status[hidden] { display: none; }
+.activity-intro { margin-top: 0; }
+.activity-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 14px 0; }
+.activity-button { border: 1px solid #d5c7d8; border-radius: 18px; background: #eee7ef; color: #685c78; padding: 11px 17px; min-height: 44px; cursor: pointer; font-size: 12px; }
+.activity-button:hover { background: #e5d9eb; }
+.activity-button:disabled { opacity: .55; cursor: default; }
+.activity-button:focus-visible,.wish-form textarea:focus-visible { outline: 2px solid #9571aa; outline-offset: 3px; }
+.activity-feedback { min-height: 48px; text-align: center; font-size: 13px !important; color: #8d718c !important; }
+.dango-order { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.dango-order span { border: 2px solid; padding: 7px 11px; border-radius: 16px; color: #746678; font-size: 11px; }
+.dango-skewer { position: relative; display: flex; justify-content: center; align-items: center; min-height: 114px; gap: 9px; }
+.dango-skewer::before { content: ''; position: absolute; height: 5px; width: 250px; max-width: 90%; background: #b7946b; border-radius: 5px; }
+.dango-ball { z-index: 1; display: grid; place-items: center; width: 65px; height: 65px; border-radius: 50%; color: #675963; font-size: 10px; box-shadow: inset -6px -7px 0 #664c6211,0 4px 7px #75656515; }
+.tea-cup { --tea-color: #b3a483; position: relative; margin: 56px auto 28px; width: 112px; height: 80px; border-radius: 8px 8px 45px 45px; background: #e3d7d2; border: 5px solid #f7eee4; box-shadow: 0 8px 0 #d7c7bf; }
+.tea-cup::after { content: ''; position: absolute; right: -33px; top: 8px; width: 29px; height: 35px; border: 6px solid #e6dbd3; border-radius: 0 20px 20px 0; }
+.tea-liquid { position: absolute; left: 3px; right: 3px; top: 3px; height: 18px; border-radius: 50%; background: var(--tea-color); opacity: .1; transition: opacity 2s; }
+.tea-steam { position: absolute; width: 100%; text-align: center; top: -42px; color: #b8a4bd; letter-spacing: 9px; opacity: 0; font-size: 28px; }
+.tea-cup.is-brewing .tea-steam { opacity: .7; animation: tea-drift 3s ease-in-out infinite; }
+.tea-cup.is-brewing .tea-liquid { opacity: 1; }
+.tea-cup.is-sipped .tea-liquid { opacity: .2; }
+@keyframes tea-drift { 50% { transform: translateY(-9px); opacity: .3; } }
+.wish-form { display: grid; gap: 11px; }
+.wish-form label { color: #7c6588; font-size: 12px; }
+.wish-form textarea { width: 100%; resize: vertical; min-height: 90px; max-height: 170px; border: 1px solid #d8cadf; border-radius: 14px; padding: 12px; background: #fffcf7; font: 14px/1.6 'DM Sans',sans-serif; color: #645f77; }
+.wish-form small { color: #91869a; font-size: 11px; }
+.activity-toast { position: fixed; z-index: 15; bottom: 25px; left: 50%; transform: translateX(-50%); background: #fff4dfed; color: #79637d; border: 1px solid #fff7e5; border-radius: 24px; padding: 13px 20px; font-size: 12px; max-width: 85vw; text-align: center; pointer-events: none; box-shadow: 0 8px 28px #1b254b33; }
+@media(prefers-reduced-motion:reduce) { .tea-cup.is-brewing .tea-steam { animation: none; } }
+.memory-telescope {
+  position: fixed; inset: 0; z-index: 50; isolation: isolate;
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto;
+  padding: 34px 24px 28px; color: #f5eedf;
+  background: radial-gradient(ellipse at 50% 48%,#1b2b48 0,#0a1328 55%,#040a17 100%);
+}
+.memory-telescope[hidden] { display: none; }
+.telescope-stars {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .8;
+  background-image: radial-gradient(circle,#fff2d4 1px,transparent 1.6px),radial-gradient(circle,#aabddc .7px,transparent 1.3px),radial-gradient(circle,#d5d9ed 1px,transparent 1.5px);
+  background-size: 173px 137px,97px 187px,251px 223px;
+  background-position: 22px 16px,77px 61px,131px 83px;
+}
+.telescope-header { text-align: center; padding: 20px 150px 4px; pointer-events: none; }
+.telescope-kicker { color: #c4b38f; letter-spacing: .22em; font: 9px 'DM Mono',monospace; margin: 0 0 12px; }
+.telescope-header h2 { font: 500 clamp(23px,3vw,40px)/1.1 'Playfair Display',Georgia,serif; margin: 0; color: #fff4db; }
+.telescope-header>p:last-child { font-size: 12px; color: #a7b4ce; margin: 12px 0; }
+.telescope-close { position: absolute; top: 24px; right: 28px; border: 1px solid #d4d7ee38; border-radius: 30px; background: #ffffff09; color: #e2dce5; padding: 10px 16px; font-size: 11px; cursor: pointer; }
+.telescope-close span { font-size: 19px; margin-left: 12px; vertical-align: -1px; }
+.telescope-stage { position: relative; display: grid; place-items: center; min-height: 0; }
+.telescope-moon {
+  position: absolute; width: min(59vmin,540px); aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 28%,#939db044 0 6%,transparent 6.7%),
+    radial-gradient(ellipse at 71% 69%,#8b98ab33 0 11%,transparent 12%),
+    radial-gradient(ellipse at 70% 22%,#929ba833 0 5%,transparent 6%),
+    radial-gradient(ellipse at 23% 72%,#909bae33 0 9%,transparent 10%),
+    radial-gradient(circle at 37% 35%,#fffbe8 0,#efe8d4 48%,#bec4ce 82%,#8b9bb3 100%);
+  box-shadow: 0 0 36px #e2e5f23b,0 0 110px #bacdeb26,0 0 220px #93b1e11c;
+}
+.telescope-photo-stack { position: absolute; inset: 0; display: grid; place-items: center; }
+.telescope-photo {
+  position: absolute; max-width: min(71vw,460px); max-height: 84%; width: auto; height: auto;
+  object-fit: contain; border: 6px solid #fffaf0; border-bottom-width: 23px; border-radius: 3px;
+  box-shadow: 0 12px 40px #03091588,0 0 35px #fff4d030;
+  opacity: 0; transform: translateY(8px) rotate(-1.1deg) scale(.98);
+  transition: opacity 1.1s ease,transform 1.5s ease; background: #fffaf0;
+}
+.telescope-photo:nth-child(2) { transform: translateY(8px) rotate(1.1deg) scale(.98); }
+.telescope-photo.is-current { opacity: 1; transform: translateY(0) rotate(0) scale(1); z-index: 1; }
+.telescope-status { z-index: 2; background: #15213bdb; padding: 12px 18px; border-radius: 22px; color: #f5e5c4; font-size: 13px; }
+.telescope-footer { text-align: center; padding-top: 8px; }
+.telescope-count { margin: 4px 0 12px; font: 10px 'DM Mono',monospace; letter-spacing: .2em; color: #b8c3da; }
+.telescope-controls { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.telescope-controls button { border: 1px solid #d9deef38; background: #f4e8d310; color: #f5ead6; border-radius: 30px; min-height: 43px; min-width: 43px; padding: 10px 18px; cursor: pointer; font-size: 12px; }
+.telescope-controls button:hover,.telescope-close:hover { background: #f4e8d325; }
+.telescope-controls button:disabled { opacity: .4; cursor: default; }
+.memory-telescope button:focus-visible { outline: 2px solid #f8d49b; outline-offset: 4px; }
+@media(prefers-reduced-motion:reduce) { .telescope-photo { transition: none; } }
+@media(max-width:700px) {
+  .memory-telescope { padding: 24px 14px; }
+  .telescope-header { padding: 58px 8px 4px; }
+  .telescope-close { top: 18px; right: 18px; }
+  .telescope-moon { width: min(86vw,56vh); }
+  .telescope-photo { max-width: 76vw; max-height: 80%; border-width: 4px; border-bottom-width: 17px; }
+}
+@media(max-height:530px) and (min-width:701px) {
+  .memory-telescope { padding: 12px; }
+  .telescope-header { padding: 0 130px; }
+  .telescope-header h2 { font-size: 22px; }
+  .telescope-header>p:last-child { display: none; }
+  .telescope-kicker { margin-bottom: 6px; }
+}
+@media(max-width:700px) {
+  .hero-panel { left: 7vw; padding: 22px; bottom: 4vh; width: 86vw; }
+  .hero-panel h1 { font-size: 38px; }
+  .hero-copy { font-size: 12px; }
+  .brand { font-size: 11px; }
+}

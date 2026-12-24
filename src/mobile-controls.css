@@ -1,0 +1,60 @@
+/* Controls stay inside each world, below every letter, game and telescope. */
+.mobile-controls { position:fixed; inset:0; z-index:6; pointer-events:none; user-select:none; -webkit-user-select:none; }
+.mobile-controls[hidden] { display:none !important; }
+.mobile-walk { position:absolute; left:max(20px,env(safe-area-inset-left)); bottom:calc(22px + env(safe-area-inset-bottom)); display:grid; justify-items:center; gap:9px; }
+.mobile-joystick { width:126px; height:126px; position:relative; display:grid; place-items:center; border:1px solid #fff9; border-radius:50%; background:#f6f3e461; box-shadow:0 5px 25px #1b303729,inset 0 0 0 13px #ffffff13; pointer-events:auto; touch-action:none; -webkit-touch-callout:none; }
+.joystick-directions { position:absolute; color:#fff9; font-size:94px; line-height:1; font-family:Georgia,serif; pointer-events:none; }
+.joystick-knob { width:52px; height:52px; border-radius:50%; border:2px solid #fffa; background:#759b8fe8; box-shadow:0 4px 12px #203a3d33; pointer-events:none; }
+.is-held .joystick-knob { background:#547d70; }
+.mobile-control-label { color:#fff; font:600 9px/1 system-ui,sans-serif; letter-spacing:.2em; text-shadow:0 1px 6px #17332c; }
+.mobile-camera { position:absolute; right:max(20px,env(safe-area-inset-right)); bottom:calc(48px + env(safe-area-inset-bottom)); display:grid; justify-items:end; gap:10px; }
+.mobile-touch-hint { margin:0; padding:6px 9px; border-radius:10px; background:#19332e83; color:#fff9e9; text-align:right; font:10px/1.5 system-ui,sans-serif; }
+.mobile-zoom { display:flex; gap:8px; pointer-events:auto; }
+.mobile-zoom button { width:46px; height:46px; border:1px solid #fff9; border-radius:50%; background:#fff8e9e3; color:#4e6c60; font:25px/1 system-ui,sans-serif; touch-action:manipulation; }
+.mobile-zoom button:active { background:#d5e5d6; }
+.mobile-zoom button:focus-visible { outline:3px solid #b9a2ce; outline-offset:3px; }
+html[data-mobile-theme="night"] .joystick-knob { background:#9b8cb8ed; }
+html[data-mobile-theme="night"] .mobile-joystick { background:#e4daf64a; }
+html[data-mobile-theme="night"] .mobile-zoom button { color:#635d7f; background:#fff4e7e8; }
+
+@media (any-pointer:coarse), (max-width:700px) {
+  html,body { overscroll-behavior:none; }
+  :root #app,:root #world { height:100dvh; }
+  :root button { touch-action:manipulation; }
+  :root .topbar { padding-top:calc(14px + env(safe-area-inset-top)); padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); pointer-events:none; }
+  :root .topbar :is(a,button,nav) { pointer-events:auto; }
+  :root .brand { max-width:calc(100vw - 130px); font-size:11px; }
+  :root .progress-card { top:calc(122px + env(safe-area-inset-top)); left:auto; right:16px; width:146px; padding:8px 11px; pointer-events:none; }
+  :root .panel { max-height:calc(100dvh - 185px - env(safe-area-inset-top)); overflow-y:auto; overscroll-behavior:contain; }
+  :root .hero-panel { bottom:calc(20px + env(safe-area-inset-bottom)); top:auto; transform:none; }
+  :root .primary-button,:root .text-button,:root .back-button,:root .gallery-back { min-height:44px; }
+  :root .modal { padding:calc(116px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); }
+  :root .modal-card { max-height:100%; padding:52px 24px 24px; border-radius:22px; overscroll-behavior:contain; }
+  :root .modal-close { width:44px; height:44px; top:8px; right:8px; }
+  :root .anniversary-letter { padding:calc(12px + env(safe-area-inset-top)) 12px calc(78px + env(safe-area-inset-bottom)); }
+  :root .letter-paper { max-height:100%; padding:52px 25px 30px; overscroll-behavior:contain; }
+  :root .letter-close { width:44px; height:44px; top:6px; right:6px; }
+  :root .wish-form textarea { font-size:16px; }
+  :root .memory-telescope { padding-top:calc(18px + env(safe-area-inset-top)); padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+  :root .telescope-close { min-height:44px; top:calc(12px + env(safe-area-inset-top)); right:max(14px,env(safe-area-inset-right)); }
+  :root .telescope-controls button { min-height:44px; min-width:44px; }
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:600px) {
+  :root .mobile-walk { bottom:calc(12px + env(safe-area-inset-bottom)); }
+  :root .mobile-joystick { width:108px; height:108px; }
+  :root .mobile-camera { bottom:calc(40px + env(safe-area-inset-bottom)); }
+  :root .mobile-touch-hint { display:none; }
+  :root .progress-card { top:calc(70px + env(safe-area-inset-top)); width:132px; font-size:9px; }
+  :root .panel { max-height:calc(100dvh - 90px); }
+  :root .hero-panel { width:min(440px,70vw); padding:20px; bottom:10px; }
+  :root .hero-panel h1 { font-size:30px; margin:8px 0; }
+  :root .hero-actions { margin-top:12px; flex-direction:row; flex-wrap:wrap; align-items:center; }
+  :root .hero-copy { font-size:12px; }
+  :root .modal { padding-top:72px; }
+  :root .memory-telescope { padding:10px max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left)); }
+  :root .telescope-header { padding:0 140px; }
+  :root .telescope-header h2 { font-size:21px; }
+  :root .telescope-header>p:last-child { display:none; }
+  :root .telescope-kicker { margin-bottom:5px; }
+  :root .telescope-count { margin:0 0 5px; }
+}
