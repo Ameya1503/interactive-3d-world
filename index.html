@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="app-root" content="./" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#efece2" />
+    <meta name="description" content="Two little worlds made for Cyril." />
+    <title>Cyril's Cozy World</title>
+    <link rel="stylesheet" href="/portal.css" />
+  </head>
+  <body>
+    <main id="world-portal">
+      <iframe id="town-frame" class="world-frame" title="Cyril's Town"></iframe>
+      <iframe id="market-frame" class="world-frame" title="Moonlight Market" hidden></iframe>
+      <section id="world-loading" class="world-loading" role="status" aria-live="polite" hidden>
+        <div class="loading-stars" aria-hidden="true"></div>
+        <div class="loading-content">
+          <div class="loading-illustration" aria-hidden="true">
+            <span class="loading-moon"></span>
+            <span class="loading-hill loading-hill-back"></span>
+            <span class="loading-hill loading-hill-front"></span>
+            <span class="loading-gate"><i></i></span>
+            <span class="loading-lantern"><i></i></span>
+          </div>
+          <p id="loading-kicker" class="loading-kicker">A LITTLE AFTER DARK</p>
+          <h1 id="loading-title">The lanterns are waking</h1>
+          <p id="loading-message">Finding our way to Moonlight Market…</p>
+          <div class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button id="loading-retry" type="button" hidden>Try again</button>
+        </div>
+      </section>
+      <nav class="world-switch" aria-label="Choose a world">
+        <button type="button" data-world="home" aria-current="page">Home</button>
+        <button type="button" data-world="town">Town</button>
+        <button type="button" data-world="market">Moonlight Market</button>
+      </nav>
+      <div class="global-controls" aria-label="World controls">
+        <button id="global-music-toggle" class="global-control music-toggle" type="button" aria-label="Music options" aria-expanded="false" aria-controls="global-music-panel" title="Music options">♫</button>
+        <button id="settings-toggle" class="global-control settings-toggle" type="button" aria-label="Game settings" aria-expanded="false" aria-controls="settings-panel" title="Game settings">☰</button>
+      </div>
+      <div id="settings-backdrop" class="settings-backdrop" hidden></div>
+      <section id="settings-panel" class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div class="settings-heading"><div><p class="global-music-kicker">MAKE YOURSELF AT HOME</p><h2 id="settings-title">Little settings</h2></div><button id="settings-close" type="button" aria-label="Close settings">×</button></div>
+        <div class="settings-row"><div><strong>Your little companion</strong><p>Let Cloud follow, or stay nearby.</p></div><button id="cloud-toggle" class="global-control cloud-toggle" type="button" aria-pressed="true" title="Cloud is following">☁ <span>Cloud follows</span></button></div>
+        <div class="settings-section"><label for="music-volume">Music volume <output id="music-volume-value" for="music-volume">65%</output></label><input id="music-volume" type="range" min="0" max="100" step="1" value="65" /></div>
+        <div class="settings-section"><label for="letter-song">Anniversary letter song</label><select id="letter-song"><option value="">No background song</option></select><p>Plays softly with the letter, then returns to your previous music.</p><p id="letter-song-status" role="status"></p></div>
+        <div class="settings-section settings-reset"><button id="reset-discoveries" type="button">Reset discoveries…</button><p>Start exploring both worlds again. Your photos, letters and music stay untouched.</p><div id="reset-confirmation" hidden><p>Clear discoveries in Town and Moonlight Market?</p><div class="settings-confirm-actions"><button id="reset-cancel" type="button">Keep exploring</button><button id="reset-confirm" type="button">Yes, reset both</button></div></div><p id="settings-status" role="status" aria-live="polite"></p></div>
+        <div class="settings-section"><strong>Getting around</strong><p>On a phone: hold the thumbstick to walk, drag the village to look around, and tap a place to explore. Use − / + to zoom. Landscape gives you a wider view.</p><p>On a computer: WASD or arrow keys to walk, drag to look, and scroll to zoom.</p></div>
+      </section>
+      <button id="letter-music-retry" class="letter-music-retry" type="button" hidden>♫ Play letter music</button>
+      <section id="global-music-panel" class="global-music-panel" aria-label="Playlist" hidden>
+        <p class="global-music-kicker">OUR LITTLE PLAYLIST</p>
+        <div id="global-music-list" class="global-music-list"></div>
+        <p id="global-music-status" class="global-music-status" role="status" aria-live="polite"></p>
+        <button id="global-music-stop" class="global-music-stop" type="button" disabled>Stop song</button>
+      </section>
+      <audio id="global-music" preload="metadata"></audio>
+    </main>
+    <script type="module" src="/portal.js"></script>
+  </body>
+</html>

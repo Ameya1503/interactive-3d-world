@@ -1,0 +1,144 @@
+:root { color-scheme: light; font-family: 'DM Sans',system-ui,sans-serif; background: #f1efe2; }
+* { box-sizing: border-box; }
+html,body,#world-portal { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+.world-frame { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #f1efe2; }
+.world-frame[hidden],#world-loading[hidden] { display: none; }
+.world-switch {
+  position: fixed; z-index: 10; top: 21px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+  border: 1px solid #ffffffc2; border-radius: 99px;
+  background: #f8f7f1dd; box-shadow: 0 10px 30px #23364e1a;
+  backdrop-filter: blur(12px);
+}
+.world-switch button {
+  border: 0; background: transparent; color: #4e655c; border-radius: 99px;
+  padding: 10px 14px; font: 12px 'DM Sans',system-ui,sans-serif;
+  white-space: nowrap; cursor: pointer;
+}
+.world-switch button[aria-current="page"] { background: #fff; color: #36564b; box-shadow: 0 2px 9px #86a99d33; }
+.world-switch button { font-weight: 500; }
+/* The telescope is inside an iframe, so its own z-index cannot cover the shell.
+   Hide shell controls only while the visible world's telescope is open. */
+body:has(.world-frame[data-telescope-open="true"]:not([hidden])) :is(.world-switch,.global-controls,.global-music-panel,.settings-panel,.settings-backdrop,.letter-music-retry) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.world-switch button:focus-visible { outline: 2px solid #896da6; outline-offset: 2px; }
+.global-controls { position: fixed; z-index: 12; top: 25px; right: 4.5vw; display: flex; gap: 8px; align-items: center; }
+.global-control { height: 38px; border: 1px solid #ffffffc9; background: #fbfaf5e8; color: #657f73; border-radius: 99px; cursor: pointer; box-shadow: 0 8px 25px #25364e16; }
+.global-control:focus-visible,.global-music-panel button:focus-visible { outline: 2px solid #896da6; outline-offset: 3px; }
+.cloud-toggle { padding: 0 12px; font-size: 16px; white-space: nowrap; }
+.cloud-toggle span { font-size: 11px; margin-left: 4px; }
+.cloud-toggle[aria-pressed="false"] { color: #827889; background: #eeeaf0ee; }
+.music-toggle { width: 38px; padding: 0; font-size: 18px; color: #665781; }
+.global-music-panel { position: fixed; z-index: 12; top: 72px; right: 4.5vw; width: min(265px,78vw); padding: 15px; border: 1px solid #fff; background: #fffcf7f2; border-radius: 17px; box-shadow: 0 15px 38px #23364e29; backdrop-filter: blur(14px); }
+.global-music-panel[hidden] { display: none; }
+.global-music-kicker { margin: 0 0 10px; color: #8b709e; font: 9px 'DM Mono',monospace; letter-spacing: .14em; }
+.global-music-list { display: grid; gap: 7px; color: #647a72; font-size: 12px; line-height: 1.45; }
+.global-music-list { max-height: min(48vh,360px); overflow-y: auto; overscroll-behavior: contain; }
+.settings-toggle { width:38px; padding:0; font-size:18px; color:#4d685d; }
+.settings-backdrop { position:fixed; inset:0; z-index:11; background:#132c3829; }
+.settings-panel { position:fixed; top:74px; right:4.5vw; z-index:13; width:min(355px,92vw); max-height:calc(100dvh - 96px); overflow-y:auto; overscroll-behavior:contain; padding:22px; border:1px solid #fff9; border-radius:22px; background:#fffaf1f7; color:#435f55; box-shadow:0 18px 55px #172d3b40; backdrop-filter:blur(16px); }
+.settings-panel[hidden],.settings-backdrop[hidden],.letter-music-retry[hidden],#reset-confirmation[hidden] { display:none; }
+.settings-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.settings-heading .global-music-kicker { font-size:8px; }
+.settings-heading h2 { margin:0; font:500 27px Georgia,serif; }
+#settings-close { border:0; border-radius:50%; background:#ece7db; color:#5c7066; width:30px; height:30px; font-size:23px; cursor:pointer; }
+.settings-row { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+.settings-panel strong,.settings-panel label { font-size:12px; font-weight:600; }
+.settings-panel p { font-size:11px; line-height:1.55; color:#718177; margin:5px 0 0; }
+.settings-section { margin-top:18px; padding-top:17px; border-top:1px solid #e4dfd1; }
+.settings-section label { display:block; margin-bottom:10px; }
+.settings-section output { float:right; font-variant-numeric:tabular-nums; }
+#music-volume { width:100%; accent-color:#6a9880; cursor:pointer; }
+#letter-song { width:100%; padding:10px 9px; border:1px solid #cecfc0; border-radius:9px; background:#fffdf8; color:#435f55; font:12px system-ui,sans-serif; }
+.settings-reset button { padding:9px 12px; border:1px solid #d7c5b6; border-radius:9px; background:#f5ede3; color:#795b4c; font:500 12px system-ui,sans-serif; cursor:pointer; }
+#reset-confirmation { margin-top:12px; padding:12px; border-radius:12px; background:#eee5da; }
+.settings-confirm-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+#reset-confirm { background:#875f51; border-color:#875f51; color:white; }
+.settings-panel :is(button,input,select):focus-visible { outline:2px solid #8c78a7; outline-offset:3px; }
+.letter-music-retry { position:fixed; bottom:72px; right:4.5vw; z-index:14; padding:11px 15px; border:1px solid #e8d9bc; border-radius:99px; color:#466356; background:#fff5df; cursor:pointer; }
+body:has(.world-frame[data-letter-open="true"]:not([hidden])) .world-switch { visibility:hidden; }
+body:has(.world-frame[data-letter-open="true"]:not([hidden])) .global-controls { top:auto; bottom:20px; }
+body:has(.world-frame[data-letter-open="true"]:not([hidden])) :is(.settings-panel,.global-music-panel) { top:auto; bottom:70px; max-height:calc(100dvh - 95px); }
+@media(max-width:700px) { .settings-panel { top:64px; right:4vw; max-height:calc(100dvh - 82px); } }
+.global-track { border: 1px solid #e5ded1; border-radius: 10px; background: #fffdf8; color: #49675e; padding: 9px 10px; text-align: left; cursor: pointer; }
+.global-track:hover,.global-track.is-playing { border-color: #9cbdb0; background: #eaf4ed; color: #315f54; }
+.global-music-status { min-height: 0; margin: 9px 1px 0; color: #877c8d; font-size: 11px; line-height: 1.4; }
+.global-music-status:empty { display: none; }
+.global-music-stop { width: 100%; margin-top: 10px; border: 1px solid #dacfc1; border-radius: 10px; background: #f5eee6; color: #6b5b51; padding: 8px 10px; cursor: pointer; font: 600 11px 'DM Sans',sans-serif; }
+.global-music-stop:disabled { opacity: .48; cursor: default; }
+#world-loading {
+  position: fixed; z-index: 9; inset: 0; display: grid; place-items: center; overflow: hidden;
+  color: #f6ead8; background: radial-gradient(ellipse at 50% 60%,#253451 0,#101b35 52%,#090f22 100%);
+  text-align: center;
+}
+.loading-stars { position: absolute; inset: 0; opacity: .7; pointer-events: none;
+  background-image: radial-gradient(circle,#fff4dd 1px,transparent 1.6px),radial-gradient(circle,#aebfde .8px,transparent 1.4px);
+  background-size: 157px 137px,103px 181px; background-position: 23px 35px,67px 81px; }
+.loading-content { position: relative; width: min(90vw,420px); padding: 20px; }
+.loading-illustration { position: relative; height: 210px; width: 280px; max-width: 100%; overflow: hidden; margin: 0 auto 25px; }
+.loading-moon { position: absolute; width: 126px; height: 126px; border-radius: 50%; top: 8px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%,#fff8dd,#e7dcbd 72%,#c3c5c8);
+  box-shadow: 0 0 35px #f9e9c655,0 0 90px #b6c9e330; }
+.loading-hill { position: absolute; height: 100px; width: 340px; border-radius: 50% 50% 0 0; left: -30px; }
+.loading-hill-back { bottom: -35px; background: #33465a; transform: rotate(-7deg); }
+.loading-hill-front { bottom: -59px; background: #1d3040; transform: rotate(6deg); }
+.loading-gate { position: absolute; width: 116px; height: 95px; left: 82px; bottom: 18px;
+  border-left: 10px solid #714b55; border-right: 10px solid #714b55; }
+.loading-gate::before,.loading-gate::after,.loading-gate i { content: ''; position: absolute; left: -20px; right: -20px; border-radius: 7px; }
+.loading-gate::before { top: -7px; height: 15px; background: #cf8c83; box-shadow: 0 -5px 0 #674954; }
+.loading-gate::after { top: 20px; height: 8px; background: #ad726e; }
+.loading-gate i { left: -3px; right: -3px; top: 34px; height: 5px; background: #a56d6b; }
+.loading-lantern { position: absolute; bottom: 25px; right: 37px; width: 14px; height: 58px; border-left: 4px solid #6b5960; }
+.loading-lantern i { position: absolute; top: 0; left: -10px; width: 17px; height: 20px; border-radius: 5px;
+  background: #ffd295; border: 2px solid #986a5d; box-shadow: 0 0 14px #ffc480aa,0 0 35px #ffc48055; animation: lantern-glow 2.6s ease-in-out infinite; }
+.loading-kicker { color: #d9bf9e; font: 10px/1.4 'DM Mono',monospace; letter-spacing: .18em; margin: 0 0 12px; }
+#loading-title { color: #fff1da; font: 500 clamp(27px,4vw,39px)/1.1 'Playfair Display',Georgia,serif; margin: 0; }
+#loading-message { color: #b8c1d2; font-size: 13px; line-height: 1.5; margin: 14px 0 17px; }
+.loading-dots { display: flex; justify-content: center; gap: 7px; }
+.loading-dots i { width: 5px; height: 5px; border-radius: 50%; background: #e3bd91; animation: loading-twinkle 1.4s ease-in-out infinite; }
+.loading-dots i:nth-child(2) { animation-delay: .2s; }
+.loading-dots i:nth-child(3) { animation-delay: .4s; }
+#loading-retry { margin-top: 18px; padding: 10px 20px; border: 1px solid #e6d6bd77; border-radius: 25px; color: #fff2e2; background: #ffffff18; cursor: pointer; }
+#loading-retry[hidden] { display: none; }
+.world-loading[data-theme="day"] { background: #eef0e9; color: #687e74; }
+.world-loading[data-theme="day"] .loading-illustration,.world-loading[data-theme="day"] .loading-stars { display: none; }
+.world-loading[data-theme="day"] #loading-title { color: #536b61; }
+.world-loading[data-theme="day"] #loading-message,.world-loading[data-theme="day"] .loading-kicker { color: #81978b; }
+.world-loading[data-theme="day"] #loading-retry { color: #49665e; border-color: #97aa9b; }
+@keyframes lantern-glow { 50% { box-shadow: 0 0 21px #ffc480ee,0 0 52px #ffc48077; } }
+@keyframes loading-twinkle { 50% { opacity: .3; transform: translateY(-3px); } }
+@media(prefers-reduced-motion:reduce) { .loading-lantern i,.loading-dots i { animation: none; } }
+@media(min-width:701px) and (max-width:1050px) {
+  .global-controls { top: 21px; right:3vw; }
+}
+@media(max-width:700px) {
+  .world-switch { top: 62px; }
+  .world-switch button { padding: 9px 11px; font-size: 11px; }
+  .global-controls { top: 17px; right: 4vw; }
+  .global-music-panel { top: 64px; right: 4vw; }
+}
+@media(max-width:430px) {
+  .global-controls { gap:6px; }
+}
+/* Keep the game inside mobile browser chrome/notches; do not disable page zoom. */
+html,body,#world-portal { height:100dvh; overscroll-behavior:none; }
+@media (any-pointer:coarse), (max-width:700px) {
+  .global-controls { top:calc(12px + env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); }
+  .global-control { height:44px; min-width:44px; touch-action:manipulation; }
+  .world-switch { top:calc(64px + env(safe-area-inset-top)); max-width:calc(100vw - 24px); }
+  .world-switch button { min-height:44px; padding:9px 12px; touch-action:manipulation; }
+  .global-music-panel,.settings-panel { top:calc(68px + env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right)); max-height:calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
+  .global-track,.global-music-stop,.settings-reset button { min-height:44px; }
+  #settings-close { width:44px; height:44px; flex:none; }
+  #letter-song { font-size:16px; }
+  #music-volume { min-height:36px; }
+  body:has(.world-frame[data-letter-open="true"]:not([hidden])) .global-controls { bottom:calc(14px + env(safe-area-inset-bottom)); }
+  body:has(.world-frame[data-letter-open="true"]:not([hidden])) :is(.settings-panel,.global-music-panel) { bottom:calc(72px + env(safe-area-inset-bottom)); }
+  .letter-music-retry { bottom:calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:600px) {
+  .world-switch { top:calc(10px + env(safe-area-inset-top)); }
+  .world-switch button { font-size:11px; padding:8px 10px; }
+}
