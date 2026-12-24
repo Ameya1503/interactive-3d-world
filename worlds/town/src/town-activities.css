@@ -1,0 +1,30 @@
+.town-play-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0; }
+.town-play-button { min-height:42px; border:1px solid #d7e2d5; border-radius:14px; background:#edf3e9; color:#426758; padding:10px 14px; cursor:pointer; font-size:13px; }
+.town-play-button:hover:not(:disabled), .town-play-button[aria-pressed=true] { background:#dce9dc; border-color:#8fae97; }
+.town-play-button:disabled { opacity:.45; cursor:default; }
+.town-play-button:focus-visible,.town-dance-pad:focus-visible,.town-pair-card:focus-visible { outline:3px solid #a18cba; outline-offset:3px; }
+.town-play-feedback { min-height:52px; text-align:center; color:#79628f!important; font-size:14px!important; }
+.town-ribbon-label { text-align:center; font-size:12px!important; margin-bottom:0; }
+.town-dance-stage { padding:22px 12px; border-radius:22px; background:radial-gradient(ellipse at top,#f4edf9,#e9f0e6); text-align:center; }
+.town-dancer { display:grid; place-items:center; width:72px; height:72px; margin:0 auto 22px; border-radius:50%; background:#fffaf1; box-shadow:0 8px 0 #d8cce133; font-size:44px; color:#9c7eb0; }
+.town-dance-routine { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; min-height:42px; align-items:center; }
+.town-dance-step { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:#fffcf6; font-size:26px; color:#6c886d; }
+.town-dance-hidden { font:italic 18px Georgia,serif; color:#8d739f; }
+.town-dance-controls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.town-dance-pad { height:62px; border:1px solid #d7ccdf; border-radius:17px; background:#f0e9f5; color:#79628f; font-size:29px; cursor:pointer; }
+.town-dance-pad:active:not(:disabled) { background:#d4c2e3; transform:translateY(3px); }
+.town-dance-pad:disabled { opacity:.4; cursor:default; }
+.town-bouquet { height:240px; position:relative; overflow:hidden; background:radial-gradient(ellipse at center,#fff9ed,#edf2e6); border-radius:24px; }
+.town-bouquet-stems { position:absolute; left:50%; top:155px; }
+.town-flower-stem { position:absolute; bottom:0; left:var(--shift); width:4px; height:100px; background:#8d9e76; transform:rotate(var(--lean)); transform-origin:bottom; }
+.town-flower-bloom { position:absolute; top:-34px; left:-30px; font:70px/1 Georgia,serif; color:var(--flower); text-shadow:0 3px 0 #ffffff90; }
+.town-bouquet-wrap { position:absolute; top:139px; left:calc(50% - 61px); width:122px; height:88px; background:#e4d4b4; clip-path:polygon(0 0,100% 0,65% 100%,35% 100%); }
+.town-bouquet-ribbon { position:absolute; left:0; top:28px; width:100%; background:#7b9e88; color:#fff7e8; text-align:center; font-size:26px; }
+.town-bouquet.is-finished { box-shadow:inset 0 0 0 2px #b8caa8; }
+.town-bouquet.is-finished::after { content:'Made with love'; position:absolute; right:12px; bottom:12px; color:#6f8062; font:italic 14px Georgia,serif; }
+.town-pair-board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:12px; border-radius:22px; background:#eef1e8; }
+.town-pair-card { aspect-ratio:3/4; border:2px solid #fffdf4; border-radius:14px; background:repeating-linear-gradient(45deg,#d7e3d2,#d7e3d2 9px,#e1eadb 9px,#e1eadb 18px); color:#829275; font-size:30px; cursor:pointer; transition:background .2s,transform .2s; }
+.town-pair-card.is-revealed { background:#fff9ef; transform:translateY(-2px); }
+.town-pair-card.is-matched { background:#eee4f3; border-color:#d5c2df; cursor:default; }
+@media(max-width:440px) { .town-pair-board{gap:7px;padding:8px}.town-pair-card{font-size:25px}.town-dance-controls{gap:6px}.town-dance-pad{height:54px} }
+@media(prefers-reduced-motion:reduce) { .town-pair-card{transition:none}.town-dance-pad:active:not(:disabled){transform:none} }

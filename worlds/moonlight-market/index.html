@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-world-status="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="app-root" content="../../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b152b" />
+    <meta name="description" content="A little universe made for Cyril." />
+    <title>Cyril's Moonlit Town</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="world" aria-label="Cyril's moonlit Japanese village"></canvas>
+      <div id="world-status" class="world-status" role="status">Lighting the lanterns...</div>
+
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Go home"><span class="brand-star">☾</span> Cyril's Moonlit Town</a>
+        <nav aria-label="World navigation">
+          <button class="nav-button active" data-room="home">Home</button>
+          <button class="nav-button" data-room="town" disabled>Town</button>
+        </nav>
+        <div class="topbar-actions">
+          <button id="sound-toggle" class="icon-button" aria-pressed="false" title="Music options">♫</button>
+        </div>
+      </header>
+
+      <section id="home-panel" class="panel hero-panel is-active" aria-live="polite">
+        <p class="eyebrow">LANTERN LIGHT · A LITTLE US</p>
+        <h1>Meet me under<br />the <em>moon.</em></h1>
+        <p class="hero-copy">Past the torii, a little town is keeping its lanterns on for you. Take Cloud for a wander. Stay as long as you like.</p>
+        <div class="hero-actions">
+          <button id="enter-world" class="primary-button" disabled>Enter our town <span>→</span></button>
+          <button class="text-button" data-open-modal="about">A note from your person</button>
+        </div>
+        <p class="hint">Drag to look around · tap a place to visit</p>
+      </section>
+
+      <section id="room-panel" class="panel room-panel" aria-live="polite">
+        <button id="back-home" class="back-button">← Back to the town</button>
+        <p id="room-kicker" class="eyebrow"></p>
+        <h2 id="room-title"></h2>
+        <p id="room-description"></p>
+        <div id="room-actions" class="room-actions"></div>
+      </section>
+
+      <div id="world-label" class="world-label" hidden></div>
+
+      <section class="progress-card" aria-label="Town exploration progress">
+        <div class="progress-head"><span>Town discoveries</span><strong id="progress-count">0 / 8</strong></div>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+      </section>
+
+
+      <section id="music-panel" class="music-panel" aria-label="Town playlist" hidden>
+        <p class="music-kicker">TOWN PLAYLIST</p>
+        <div id="music-list" class="music-list"></div>
+        <button id="music-stop" class="music-stop" type="button" disabled>Stop song</button>
+      </section>
+      <audio id="town-music" preload="metadata"></audio>
+
+      <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-backdrop" data-close-modal></div>
+        <article class="modal-card">
+          <button class="modal-close" data-close-modal aria-label="Close">×</button>
+          <p id="modal-kicker" class="eyebrow"></p>
+          <h2 id="modal-title"></h2>
+          <div id="modal-content"></div>
+        </article>
+      </div>
+
+      <section id="anniversary-letter" class="anniversary-letter" hidden aria-label="Anniversary letter">
+        <div class="letter-night"></div>
+        <article class="letter-paper">
+          <button id="letter-close" class="letter-close" aria-label="Close letter">×</button>
+          <p id="letter-date" class="letter-date"></p>
+          <div class="letter-flourish">✦</div>
+          <h2 id="letter-title"></h2>
+          <p id="letter-greeting" class="letter-greeting"></p>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signature" class="letter-signature"></p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
